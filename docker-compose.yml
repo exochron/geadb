@@ -1,5 +1,5 @@
 services:
-  wow_tools:
+  wow_tools_retail:
     build:
       context: docker
       dockerfile: wowtools.Dockerfile
@@ -7,7 +7,23 @@ services:
       - "5000:8080"
     volumes:
       - "${WOW_DIR}:/game"
+    healthcheck:
+      interval: 5s
+      test: curl -f http://127.0.0.1:8080/builds/ || exit 1
     command: [ "/app/wow.tools.local", "-wowFolder", "/game" , "-region" , "eu", "-locale", "enUS" ]
+
+  wow_tools_retail_setup:
+    depends_on:
+      wow_tools_retail:
+        condition: service_healthy
+    image: docker.io/alpine/curl
+    command: curl -s http://wow_tools_retail:8080/casc/updateListfile && \
+      curl -s http://wow_tools_retail:8080/casc/updateLookups && \
+      curl -s http://wow_tools_retail:8080/casc/updateTACTKeys && \
+      curl -s http://wow_tools_retail:8080/dbc/export/alltodisk && \
+      curl -s http://wow_tools_retail:8080/dbc/updateDefs && \
+      curl -s http://wow_tools_retail:8080/dbc/reloadDefs && \
+      curl -s http://wow_tools_retail:8080/dbc/clearCache
 
   wow_tools_classic:
     build:
@@ -17,4 +33,46 @@ services:
       - "5001:8080"
     volumes:
       - "${WOW_DIR}:/game"
+    healthcheck:
+      interval: 5s
+      test: curl -f http://127.0.0.1:8080/builds/ || exit 1
     command: ["/app/wow.tools.local", "-wowFolder", "/game" , "-region" , "eu", "-wowProduct", "wow_classic", "-locale", "enUS" ]
+
+  wow_tools_classic_setup:
+    depends_on:
+      wow_tools_classic:
+        condition: service_healthy
+    image: docker.io/alpine/curl
+    command: curl -s http://wow_tools_classic:8080/casc/updateListfile && \
+      curl -s http://wow_tools_classic:8080/casc/updateLookups && \
+      curl -s http://wow_tools_classic:8080/casc/updateTACTKeys && \
+      curl -s http://wow_tools_classic:8080/dbc/export/alltodisk && \
+      curl -s http://wow_tools_classic:8080/dbc/updateDefs && \
+      curl -s http://wow_tools_classic:8080/dbc/reloadDefs && \
+      curl -s http://wow_tools_classic:8080/dbc/clearCache
+
+  wow_tools_forever:
+    build:
+      context: docker
+      dockerfile: wowtools.Dockerfile
+    ports:
+      - "5002:8080"
+    volumes:
+      - "${WOW_DIR}:/game"
+    healthcheck:
+      interval: 5s
+      test: curl -f http://127.0.0.1:8080/builds/ || exit 1
+    command: ["/app/wow.tools.local", "-wowFolder", "/game" , "-region" , "eu", "-wowProduct", "wowf", "-locale", "enUS" ]
+
+  wow_tools_forever_setup:
+    depends_on:
+      wow_tools_forever:
+        condition: service_healthy
+    image: docker.io/alpine/curl
+    command: curl -s http://wow_tools_forever:8080/casc/updateListfile && \
+      curl -s http://wow_tools_forever:8080/casc/updateLookups && \
+      curl -s http://wow_tools_forever:8080/casc/updateTACTKeys && \
+      curl -s http://wow_tools_forever:8080/dbc/export/alltodisk && \
+      curl -s http://wow_tools_forever:8080/dbc/updateDefs && \
+      curl -s http://wow_tools_forever:8080/dbc/reloadDefs && \
+      curl -s http://wow_tools_forever:8080/dbc/clearCache
