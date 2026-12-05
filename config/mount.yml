@@ -58,6 +58,7 @@ ignored:
   - 2595 # Swift Spectral Dragonhawk
   - 2969 # Swift Spectral Gryphon
   - 2716 # (PH) Legion Remix Mount
+  - 2971 # Translocation
   - 2999 # Swift Spectral Eagle
 
 # family based on http://www.warcraftmounts.com/gallery.php + https://warcraft.wiki.gg/wiki/Beast
@@ -88,7 +89,7 @@ familymap: [
       { name: Albatross, wcm: [ Birds ], icons: [ alabatross, albatross ] },
       { name: Carrion, wcm: [ Carrion Birds ] },
       { name: Chickens, wcm: [ Chickens ] },
-      { name: Cranes, wcm: [ Cranes ], ids: [ 2636 ] }, # Celestial Riding Crane
+      { name: Cranes, wcm: [ Cranes ], ids: [ 2636, 2952, 2953, 2954, 2955, 2957, 2958, 2997, 2998 ] }, # Celestial Riding Crane, 7x Galestrider (Forever)
       { name: Crows, wcm: [ Birds ], icons: [ roguemount, arcaneraven, suncrown, stormcrow ], ids: [2914,3040, 3044] }, # Fel Spirehawk (12.0), Stormcrow (classic), Shadow Spirehawk
       { name: Eagle, wcm: [ Eagles ], ids: [2939, 2942] }, # [PH] Giant Eagle Sunwalker Mount (2x)
       { name: Hawkstriders, wcm: [ Hawkstriders ],},
@@ -124,7 +125,7 @@ familymap: [
   },
   { name: Carnivorans,
     subfamily: [
-      { name: Bears, wcm: [ Bears ], ids: [2251, 2262, 2972, 2781]}, # Harmonious Greetings Bear (classic), Harmonious Salutations Bear, Spring Panda (classic), Amani Hex Bear
+      { name: Bears, wcm: [ Bears ], ids: [2251, 2262, 2972, 2781, 3085]}, # Harmonious Greetings Bear (classic), Harmonious Salutations Bear, Spring Panda (classic), Amani Hex Bear, Spectral Bear (Forever)
       { name: Foxes, wcm: [ Foxes ], ids: [2803] }, # Skypaw Glimmerfur
       { name: Gargon, wcm: [ Gargons ] },
       { name: Hounds, wcm: [ Dogs, Core Hounds, Felstalkers, Darkhounds, Soulseekers, Shredclaws ] },
@@ -144,7 +145,7 @@ familymap: [
       { name: Lynx, wcm: [ Cats ], icons: [ arathilynxmount, harronircat ], ids: [2965] }, # Void-Corrupted Lynx
       { name: Mechanical Cats, wcm: [ Mechanical Cats ], ids: [2717,2718] }, # Mechanical & Steel Prototype Panther MK-0 (chinese)
       { name: Others, wcm: [ Flamesabers, Panthara, Felsabers, Undead Cats ], ids: [ 1330, 1531, 1576, 1577, 2235 ] }, # Sunwarmed Furline, Wen Lo, Jigglesworth Sr., Ash'adar, Starlined Furline
-      { name: Sabers, wcm: [ Cats ], icons: [ blackpanther, whitetiger, pinktiger, nightsaber2, saber3mount, sabertooth, nightsaberhorde ] , ids: [2199, 2200]}, # [PH] Nightsaber Horde Mount
+      { name: Sabers, wcm: [ Cats ], icons: [ blackpanther, whitetiger, pinktiger, nightsaber2, saber3mount, sabertooth, nightsaberhorde ] , ids: [2199, 2200, 2864]}, # [PH] Nightsaber Horde Mount Golden Sabercat (Forever)
       { name: Stone Cats, wcm: [ Flying Stone Cats ], ids: [ 421 ] }, # Winged Guardian
       { name: Tigers, wcm: [ Cats, Undead Cats ], icons: [ monkmount, spectraltiger, siberiantiger, warnightsaber, jungletiger, shatiger ], ids: [2340,2319, 2638] }, # Sha-Touched Riding Tiger (classic), Skybound Spectral Tiger (classic), Celestial Riding Tiger (classic)
     ]
@@ -270,7 +271,7 @@ familymap: [
         ]
       },
       { name: Steeds, wcm: [ Horses ], icons: [ ridinghorse, nightmarehorse ] },
-      { name: Undead Steeds, wcm: [ Undead Steeds ] },
+      { name: Undead Steeds, wcm: [ Undead Steeds ], ids: [2918, 2919,2920, 2923, 3001] }, # 5x Skeletal Horse (Forever)
     ]
   },
   { name: Humanoids,
@@ -330,7 +331,7 @@ familymap: [
       { name: Chameleon, wcm: [ Chameleons ] },
       { name: Crocolisks, wcm: [ Crocolisks, Flying Crocolisks ], ids: [2594] }, # Envoy of Sa'bak (classic)
       { name: Harrower, wcm: [ Harrowers ] },
-      { name: Kodos, wcm: [ Kodos ], ids: [ 225] }, #Brewfest Riding Kodo
+      { name: Kodos, wcm: [ Kodos ], ids: [ 225, 3067, 3089, 3090] }, #Brewfest Riding Kodo, 3x Kodo (Forever)
       { name: Mana Wyrm, wcm: [Mana Wyrms] },
       { name: Mushan, wcm: [ Mushan ] },
       { name: N'Zoth Serpents, wcm: [ N'Zoth Serpents ] },
