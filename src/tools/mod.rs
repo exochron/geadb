@@ -93,6 +93,7 @@ pub enum ProductVersion {
     Classic,
     ClassicPtr,
     ClassicBeta,
+    Forever,
 }
 
 impl ProductVersion {
@@ -104,6 +105,7 @@ impl ProductVersion {
             ProductVersion::Classic => "wow_classic",
             ProductVersion::ClassicPtr => "wow_classic_ptr",
             ProductVersion::ClassicBeta => "wow_classic_beta",
+            ProductVersion::Forever => "wowf",
         }
     }
 

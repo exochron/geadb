@@ -15,6 +15,7 @@ pub fn load_dbs(config: &Value, build_info: &BuildInfo) {
         let wow_tools_url = match build_info.product {
             ProductVersion::Classic => "http://localhost:5001",
             ProductVersion::ClassicPtr => "http://localhost:5001",
+            ProductVersion::Forever => "http://localhost:5002",
             _ => "http://localhost:5000",
         }
         .to_string();

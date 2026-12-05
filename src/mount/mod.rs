@@ -37,7 +37,7 @@ pub struct Mount {
 pub fn handle_mounts(game_version: ProductVersion) {
     let config = load_config("mount.yml");
 
-    let build_version = BuildInfo::parse_build_info(
+    let retail_version = BuildInfo::parse_build_info(
         config.get("game_path").unwrap().as_str().unwrap(),
         game_version,
     )
@@ -47,13 +47,20 @@ pub fn handle_mounts(game_version: ProductVersion) {
         ProductVersion::Classic,
     )
     .unwrap();
+    let forever_version = BuildInfo::parse_build_info(
+        config.get("game_path").unwrap().as_str().unwrap(),
+        ProductVersion::Forever,
+    )
+    .unwrap();
 
-    load_dbs(&config, &build_version);
+    load_dbs(&config, &retail_version);
     load_dbs(&config, &classic_version);
+    load_dbs(&config, &forever_version);
     let list_file = load_listfile();
 
     let mut mounts = collect_mounts(&classic_version.version, &list_file);
-    mounts.append(&mut collect_mounts(&build_version.version, &list_file));
+    mounts.append(&mut collect_mounts(&forever_version.version, &list_file));
+    mounts.append(&mut collect_mounts(&retail_version.version, &list_file));
 
     for value in config.get("ignored").unwrap().as_sequence().unwrap().iter() {
         mounts
@@ -70,17 +77,17 @@ pub fn handle_mounts(game_version: ProductVersion) {
     );
     exporter.export_customization(
         &mounts,
-        collect_customization(&mounts, &build_version.version),
+        collect_customization(&mounts, &retail_version.version),
     );
-    exporter.export_sources(
-        &mounts,
-        collect_black_market_mounts(&mounts),
-        collect_unavailable_mounts(&mounts),
-        collect_drop_mounts(&mounts, &build_version.product),
-    );
+    // exporter.export_sources(
+    //     &mounts,
+    //     collect_black_market_mounts(&mounts),
+    //     collect_unavailable_mounts(&mounts),
+    //     collect_drop_mounts(&mounts, &build_version.product),
+    // );
     exporter.export_colors(
         &mounts,
-        collect_dominant_colors(&build_version, &mounts, &list_file),
+        collect_dominant_colors(&retail_version, &mounts, &list_file),
     );
 }
 
