@@ -58,6 +58,7 @@ ignored:
   - 2595 # Swift Spectral Dragonhawk
   - 2969 # Swift Spectral Gryphon
   - 2716 # (PH) Legion Remix Mount
+  - 2999 # Swift Spectral Eagle
 
 # family based on http://www.warcraftmounts.com/gallery.php + https://warcraft.wiki.gg/wiki/Beast
 # try to keep naming in singular
@@ -88,12 +89,13 @@ familymap: [
       { name: Carrion, wcm: [ Carrion Birds ] },
       { name: Chickens, wcm: [ Chickens ] },
       { name: Cranes, wcm: [ Cranes ], ids: [ 2636 ] }, # Celestial Riding Crane
-      { name: Crows, wcm: [ Birds ], icons: [ roguemount, arcaneraven, suncrown, stormcrow ], ids: [2914] }, # Fel Spirehawk (12.0)
+      { name: Crows, wcm: [ Birds ], icons: [ roguemount, arcaneraven, suncrown, stormcrow ], ids: [2914,3040, 3044] }, # Fel Spirehawk (12.0), Stormcrow (classic), Shadow Spirehawk
       { name: Eagle, wcm: [ Eagles ], ids: [2939, 2942] }, # [PH] Giant Eagle Sunwalker Mount (2x)
-      { name: Hawkstriders, wcm: [ Hawkstriders ], ids: [146, 152, 157, 158, 159, 160, 161] },
-      { name: Mechanical Birds, wcm: [ Mechanical Birds ], ids: [2796] }, # Bronzeaquilon (12.0)
-      { name: Owl, wcm: [ Owls ] },
+      { name: Hawkstriders, wcm: [ Hawkstriders ],},
+      { name: Mechanical Birds, wcm: [ Mechanical Birds, Configurable Magical Fliers ], },
+      { name: Owl, wcm: [ Owls ], ids: [ 2951 ] }, # Sha-Warped Owl
       { name: Owlbear, wcm: [ Owlbears ] },
+      { name: Owlcat, wcm: [ Owlcats ], ids: [3107, 3108, 3109, 3110] }, # Skyborne mounts (forever)
       { name: Pandaren Phoenixes, wcm: [ Birds ], icons: [ pandarenphoenix, ji-kun, thunderislebirdboss ] },
       { name: Parrots, wcm: [ Birds ], icons: [ parrot ], ids: [ 2147 ] }, # Polly Roger (classic)
       { name: Petalwing, wcm: [ Petalwings ]},
@@ -122,8 +124,8 @@ familymap: [
   },
   { name: Carnivorans,
     subfamily: [
-      { name: Bears, wcm: [ Bears ], ids: [2251, 2262]}, # Harmonious Greetings Bear (classic), Harmonious Salutations Bear
-      { name: Foxes, wcm: [ Foxes ] },
+      { name: Bears, wcm: [ Bears ], ids: [2251, 2262, 2972, 2781]}, # Harmonious Greetings Bear (classic), Harmonious Salutations Bear, Spring Panda (classic), Amani Hex Bear
+      { name: Foxes, wcm: [ Foxes ], ids: [2803] }, # Skypaw Glimmerfur
       { name: Gargon, wcm: [ Gargons ] },
       { name: Hounds, wcm: [ Dogs, Core Hounds, Felstalkers, Darkhounds, Soulseekers, Shredclaws ] },
       { name: Hyenas, wcm: [ Hyenas ] },
@@ -147,7 +149,7 @@ familymap: [
       { name: Tigers, wcm: [ Cats, Undead Cats ], icons: [ monkmount, spectraltiger, siberiantiger, warnightsaber, jungletiger, shatiger ], ids: [2340,2319, 2638] }, # Sha-Touched Riding Tiger (classic), Skybound Spectral Tiger (classic), Celestial Riding Tiger (classic)
     ]
   },
-  { name: Crabs, wcm: [ Crabs ] },
+  { name: Crabs, wcm: [ Crabs ], ids: [2981,3131] }, # Tuskarr Hermit Crab (retail+classic)
   { name: Demons,
     subfamily: [
       { name: Demonic Hounds, wcm: [ Felstalkers, Vile Fiends, Antoran Hounds, Flying Felstalkers, Amalgams of Rage, Shredclaws ] },
@@ -171,6 +173,7 @@ familymap: [
       { name: Falcosaurs, wcm: [ Raptors ], icons: [ falcosauro ] },
       { name: Pterrordaxes, wcm: [ Pterrordaxes ] },
       { name: Raptors, wcm: [ Raptors, Undead Raptors ], icons: [ raptor ], ids: [ 2339 ] }, # Jani
+      { name: Stegodon, wcm: [ Ancient Stegodons ]},
     ]
   },
   { name: Dragonhawks, wcm: [ Dragonhawks ] },
@@ -187,14 +190,15 @@ familymap: [
           2647, # Ashened Cataclysm (classic)
           2936, # Golden Ashened Cataclysm (classic)
           2948, # Golden Ashened Cataclysm (china)
+          3152, # Cerulean Drake (classic)
         ]
       },
       { name: Grand Drakes, wcm: [ Grand Drakes ] },
       { name: Nether Drakes, wcm: [ Nether Drakes ], ids: [16, 2830] }, # Lost Nether Drake; Starshard Netherdrake (classic)
       { name: Others, wcm: [ Sinuous Drakes, Fey Drakes, Everwyrms, Mechanical Dragons, Wyvern Drakes, Pterrordax Drakes ] },
-      { name: Proto-Drakes, wcm: [ Proto-Drakes ] },
+      { name: Proto-Drakes, wcm: [ Proto-Drakes ], ids: [3039] }, # Fire Drake (classic)
       { name: Stone Drakes, wcm: [ Stone Drakes ] },
-      { name: Undead Drakes, wcm: [ Undead Drakes, Soul Eaters ] },
+      { name: Undead Drakes, wcm: [ Undead Drakes, Soul Eaters ], ids: [3087] }, # Frostwyrm (classic)
       { name: Wind Drakes, wcm: [ Wind Drakes ] },
     ]
   },
@@ -220,7 +224,7 @@ familymap: [
   },
   { name: Fish,
     subfamily: [
-      { name: Fish, wcm: [ Fish ], ids: [ 2186 ] }, # Blue Old God Fish Mount
+      { name: Fish, wcm: [ Fish ], ids: [ 2186, 2187 ] }, # Blue Old God Fish Mount, The Watcher of Waves
       { name: Seahorses, wcm: [ Seahorses, Hippocampuses ], },
       { name: Stingrays, wcm: [ Stingrays ] },
     ]
@@ -238,7 +242,9 @@ familymap: [
           341, # Argent Warhorse
           344, # Crusader's White Warhorse
           345, # Crusader's Black Warhorse
+          2481, # Lost Mare of the Maddening Faire
           2497, # Void-Forged Stallion
+          2927, # Ambermill Traveler's Rouncey
         ]
       },
       { name: Demonic Steeds,
@@ -259,6 +265,8 @@ familymap: [
         ids: [
           435, # Mountain Horse
           436, # Swift Mountain Horse
+          2992, # Horse with Hat
+          2837, # Scarlet Lady
         ]
       },
       { name: Steeds, wcm: [ Horses ], icons: [ ridinghorse, nightmarehorse ] },
@@ -282,7 +290,7 @@ familymap: [
       { name: Gorm, wcm: [ Gorms ] },
       { name: Flies, wcm: [ Flies, Skitterflies ], ids: [2797] }, # Bronze Corpsefly (12.0)
       { name: Krolusks, wcm: [ Krolusks ] },
-      { name: Moth, wcm: [ Moths ] },
+      { name: Moth, wcm: [ Moths ], ids: [3068] }, # Sunflash Driftmoth (classic)
       { name: Others, wcm: [ Ravagers ] },
       { name: Silithids, wcm: [ Silithids ],
         ids: [
@@ -303,7 +311,7 @@ familymap: [
       { name: Slug, wcm: [ Slugs ] },
     ] },
   { name: Pangolin, wcm: [ Pangos ] },
-  { name: Plant, wcm: [Animated Plants, Ancients] },
+  { name: Plant, wcm: [Animated Plants, Ancients, Fungal Striders] },
   { name: Rays,
     subfamily: [
       { name: Fathom Rays, wcm: [ Fathom Rays ] },
@@ -311,6 +319,7 @@ familymap: [
       { name: Nether Rays, wcm: [ Nether Rays ] },
       { name: Stingrays, wcm: [ Stingrays ] },
       { name: Shalewing, wcm: [ Shalewings ] },
+      { name: Void Ray, wcm: [ Void Rays ] },
     ]
   },
   { name: Razorwing, wcm: [ Razorwings ] },
@@ -318,6 +327,7 @@ familymap: [
     subfamily: [
       { name: Armoredon, wcm: [ Armoredons ] },
       { name: Basilisks, wcm: [ Basilisks ] },
+      { name: Chameleon, wcm: [ Chameleons ] },
       { name: Crocolisks, wcm: [ Crocolisks, Flying Crocolisks ], ids: [2594] }, # Envoy of Sa'bak (classic)
       { name: Harrower, wcm: [ Harrowers ] },
       { name: Kodos, wcm: [ Kodos ], ids: [ 225] }, #Brewfest Riding Kodo
@@ -326,9 +336,11 @@ familymap: [
       { name: N'Zoth Serpents, wcm: [ N'Zoth Serpents ] },
       { name: Sea Serpents, wcm: [ Sea Serpents ] },
       { name: Snapdragons, wcm: [ Snapdragons ] },
+      { name: Snake, wcm: [ Feathered Serpents, Flying Snakes, Snakes ] },
       { name: Shardhides, wcm: [ Shardhides ] },
       { name: Turtles, wcm: [ Dragon Turtles, Sea Turtles, Turtles ] },
       { name: Thunder Lizard, wcm: [ Thunder Lizards ] },
+      { name: Wind Serpent, wcm: [ Wind Serpents ] },
       { name: Others, wcm: [ Warp Stalkers, Newts, Flying Snakes, Grove Crawlers, Amazards, Grove Crawlers ], ids: [ 1761, 2747, 2844, 2793, 2794 ] }, # Reawakened Phase-Hunter (classic), Untainted Grove Crawler (12.0), Cerulean Phase-Hunter (classic); Vicious Snaplizard (2x)
     ]
   },
@@ -338,7 +350,7 @@ familymap: [
       { name: Mole, wcm: [ Moles ] },
       { name: Rats, wcm: [ Rats, Mawrats ] },
       { name: Rabbit, wcm: [ Rabbits ], ids: [ 1769 ] }, # Hao-Yue (classic)
-      { name: Squirrel, wcm: [ Squirrels ] },
+      { name: Squirrel, wcm: [ Squirrels ], ids: [2738, 2739, 2740, 2741] }, # Grovegliders (classic)
     ] },
   { name: Sporebat, wcm: [ Sporebats ] },
   { name: Ungulates,
@@ -365,14 +377,14 @@ familymap: [
       { name: Discs, wcm: [ Discs ] },
       { name: Gyrocopters, wcm: [ Gyrocopters ], ids: [2640] }, # Brewfest Bomber
       { name: Hands, wcm: [ Undead Hands ] },
-      { name: "Hover Board", wcm: [ "Hover Boards", "Flying Chessboards" ], ids: [2838] }, # Fantastical Goblin Waveshredder (12.0)
+      { name: "Hover Board", wcm: [ "Hover Boards", "Flying Chessboards", "Enchanted Surfboards" ], },
       { name: Jet Aerial Units, wcm: [ Jet Aerial Units ], ids: [2612] }, # Void-Forged Overseer
       { name: Kites, wcm: [ Kites, Gliders ], ids: [ 1762 ] }, # Kalu'ak Whalebone Glider (classic)
-      { name: Mecha-suits, wcm: [ Flying Mecha-suits ], ids: [2608] }, # Light-Forged Mechsuit
-      { name: Mechanical Animals, wcm: [ Mechanical Scorpions, Mechanical Steeds, Mechanical Birds, Mechanical Cats, Mechanical Dragons, Mechanical Devilsaurs ], ids: [2717,2718, 2796] }, # Mechanical & Steel Prototype Panther MK-0 (chinese), Bronzeaquilon (12.0)
+      { name: Mecha-suits, wcm: [ Flying Mecha-suits, Arcane Constructs, Arcane Mechsuits ] },
+      { name: Mechanical Animals, wcm: [ Mechanical Scorpions, Mechanical Steeds, Mechanical Birds, Mechanical Cats, Mechanical Dragons, Mechanical Devilsaurs, Configurable Magical Fliers ], ids: [2717,2718] }, # Mechanical & Steel Prototype Panther MK-0 (chinese)
       { name: Mechanostriders, wcm: [ Mechanostriders ] },
       { name: Motorcycles, wcm: [ Motorcycles, Monocycles ], ids: [2849] }, # Hypo-Speed X6000 (12.0)
-      { name: Others, wcm: [ Flying Seats, Hovercraft, Bulldozers, Books, Assault Wagons ] },
+      { name: Others, wcm: [ Flying Seats, Hovercraft, Bulldozers, Books, Assault Wagons ], ids: [2832] }, # The Sire's Palanquin
       { name: Rockets, wcm: [ Rockets ] },
       { name: Spider Tanks, wcm: [ Spider Tanks, Flying Spider Tanks ] },
     ]
@@ -381,7 +393,7 @@ familymap: [
   { name: Wolves,
     subfamily: [
       { name: Dire Wolves, wcm: [ Wolves ], icons: [ wolfdraenor, orcclanworg ], ids: [ 657 ] }, # Garn Nighthowl
-      { name: Lupine, wcm: [ Wolves ], icons: [ progenitorwolf, vicioushordewolf, viciousalliancewolf ] },
+      { name: Lupine, wcm: [ Wolves ], icons: [ progenitorwolf, vicioushordewolf, viciousalliancewolf ], ids: [2949] }, # Sha-Warped Riding Wolf
       { name: Undead Wolves, wcm: [ Undead Wolves ] },
       { name: War Wolves, wcm: [ Wolves ], icons: [ _hordepvpmount, _alliancewolf, armoredwolf, frostwolfhowler ], ids: [ 2202, 2203 ] }, # [PH] Alliance  Wolf
       { name: Wilderlings, wcm: [ Wilderlings ], ids: [2795] }, # Bronzewilderling (12.0)
