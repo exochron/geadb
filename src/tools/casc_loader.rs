@@ -1,9 +1,7 @@
 use std::fs::{create_dir_all, File};
 use std::io::copy;
 use std::path::Path;
-
-use serde_yaml::Value;
-
+use yaml_serde::Value;
 use crate::tools::{BuildInfo, ProductVersion};
 
 pub fn load_dbs(config: &Value, build_info: &BuildInfo) {

@@ -15,14 +15,14 @@ path = "src/toys.rs"
 [dependencies]
 byteorder = "1.5"
 csv = "1.3"
-html-escape = "0.2.13"
+html-escape = "0.3"
 image = "0.25"
 kmeans_colors = { version = "0.7", features = ["palette_color", "image"] }
 palette = "0.7"
 regex = "1.10"
-reqwest = { version = "0.12", features = ["blocking"] }
+reqwest = { version = "0.13.5", features = ["blocking"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 serde_json5 = "0.2.1"
-serde_yaml = "0.9"
-wow-blp = "0.3.2"
+wow-blp = "0.8.0"
+yaml_serde = "0.10.7"

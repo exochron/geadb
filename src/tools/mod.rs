@@ -1,11 +1,11 @@
 use csv::ReaderBuilder;
 use reqwest::blocking::{Client, ClientBuilder};
-use serde_yaml::Value;
 use std::collections::HashMap;
 use std::fs;
 use std::path::Path;
 use std::str::FromStr;
 use std::time::Duration;
+use yaml_serde::Value;
 
 pub(crate) mod blp_reader;
 pub mod casc_loader;
@@ -16,7 +16,7 @@ pub(crate) mod m2_reader;
 
 pub fn load_config(file_name: &str) -> Value {
     let f = std::fs::File::open("config/".to_owned() + file_name).unwrap();
-    serde_yaml::from_reader(f).unwrap()
+    yaml_serde::from_reader(f).unwrap()
 }
 
 pub(crate) fn build_http() -> Client {

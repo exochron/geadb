@@ -1,7 +1,5 @@
 use std::collections::BTreeMap;
-
-use serde_yaml::Value;
-
+use yaml_serde::Value;
 use crate::mount::wcm::load_wcm_families;
 use crate::mount::Mount;
 
