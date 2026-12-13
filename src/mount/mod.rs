@@ -87,7 +87,8 @@ pub fn handle_mounts(game_version: ProductVersion) {
     // );
     exporter.export_colors(
         &mounts,
-        collect_dominant_colors(&retail_version, &mounts, &list_file),
+        collect_dominant_colors(&retail_version, &classic_version, &forever_version,
+                                &mounts, &list_file),
     );
 }
 

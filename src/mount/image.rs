@@ -3,7 +3,6 @@ use std::path::Path;
 
 use kmeans_colors::{get_kmeans, Kmeans};
 use palette::{FromColor, Lab, Srgb};
-
 use crate::mount::Mount;
 use crate::tools::blp_reader::BLPReader;
 use crate::tools::db_reader::{parse_csv, LookupDB};
@@ -118,38 +117,74 @@ fn determine_dominant_colors(pixels: Vec<Lab>, seed: &u32) -> Vec<Srgb<u8>> {
         .collect()
 }
 
+fn load_pixels_from_files(
+    build_version: &String,
+    files: &HashMap<u32, Vec<String>>,
+    mount_id: &u32,
+) -> Vec<Lab> {
+    match files.get(mount_id) {
+        None => Vec::new(),
+        Some(file_paths) => {
+            let mut pixels: Vec<Lab> = Vec::new();
+
+            for file_path in file_paths {
+                if Path::new(&format!("extract/{}/{}", build_version, file_path))
+                    .exists()
+                {
+                    match BLPReader::new(build_version, file_path) {
+                        Ok(reader) => {
+                            let mut file_pixels = reader.convert_to_lab();
+                            pixels.append(&mut file_pixels);
+                        }
+                        Err(err) => {
+                            println!("Error reading pixels from {}/{}: {}", build_version, file_path, err);
+                        }
+                    };
+                }
+            }
+
+            pixels
+        }
+    }
+}
+
 pub fn collect_dominant_colors(
-    build_version: &BuildInfo,
+    retail_build: &BuildInfo,
+    classic_build: &BuildInfo,
+    forever_build: &BuildInfo,
     mounts: &BTreeMap<u32, Mount>,
     list_file: &HashMap<i64, String>,
 ) -> HashMap<u32, Vec<Srgb<u8>>> {
-    let mount_files = collect_files(build_version, list_file);
+    let retail_files = collect_files(retail_build, list_file);
+    let classic_files = collect_files(classic_build, list_file);
+    let forever_files = collect_files(forever_build, list_file);
 
     let mut result = HashMap::new();
 
     for mount in mounts.values() {
-        match mount_files.get(&mount.id) {
-            None => {}
-            Some(file_paths) => {
-                let mut pixels: Vec<Lab> = Vec::new();
+        let mut pixels = load_pixels_from_files(
+            &retail_build.version,
+            &retail_files,
+            &mount.id
+        );
+        if pixels.is_empty() {
+            pixels = load_pixels_from_files(
+                &classic_build.version,
+                &classic_files,
+                &mount.id
+            );
+        }
+        if pixels.is_empty() {
+            pixels = load_pixels_from_files(
+                &forever_build.version,
+                &forever_files,
+                &mount.id
+            );
+        }
 
-                for file_path in file_paths {
-                    if Path::new(&format!("extract/{}/{}", build_version.version, file_path))
-                        .exists()
-                    {
-                        let blp = BLPReader::new(&build_version.version, file_path);
-                        if blp.is_ok() {
-                            let mut file_pixels = blp.unwrap().convert_to_lab();
-                            pixels.append(&mut file_pixels);
-                        }
-                    }
-                }
-
-                if !pixels.is_empty() {
-                    result.insert(mount.id, determine_dominant_colors(pixels, &mount.id));
-                }
-            }
-        };
+        if !pixels.is_empty() {
+            result.insert(mount.id, determine_dominant_colors(pixels, &mount.id));
+        }
     }
 
     result
