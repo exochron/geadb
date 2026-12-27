@@ -6,9 +6,7 @@ use crate::mount::customization::collect_customization;
 use crate::mount::export::Exporter;
 use crate::mount::family::group_by_families;
 use crate::mount::image::collect_dominant_colors;
-use crate::mount::sources::{
-    collect_black_market_mounts, collect_drop_mounts, collect_unavailable_mounts,
-};
+use crate::mount::sources::{collect_black_market_mounts, collect_drop_mounts, collect_profession_mounts, collect_unavailable_mounts};
 use crate::tools::casc_loader::load_dbs;
 use crate::tools::db_reader::{load_item_effects, parse_csv, LookupDB};
 use crate::tools::dbs;
@@ -79,12 +77,13 @@ pub fn handle_mounts(game_version: ProductVersion) {
         &mounts,
         collect_customization(&mounts, &retail_version.version),
     );
-    // exporter.export_sources(
-    //     &mounts,
-    //     collect_black_market_mounts(&mounts),
-    //     collect_unavailable_mounts(&mounts),
-    //     collect_drop_mounts(&mounts, &build_version.product),
-    // );
+    exporter.export_sources(
+        &mounts,
+        collect_profession_mounts(&mounts, &retail_version),
+        collect_black_market_mounts(&mounts),
+        collect_unavailable_mounts(&mounts),
+        // collect_drop_mounts(&mounts, &retail_version.product),
+    );
     exporter.export_colors(
         &mounts,
         collect_dominant_colors(&retail_version, &classic_version, &forever_version,

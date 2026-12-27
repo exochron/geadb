@@ -8,6 +8,8 @@ pub struct SpellEffect {
     pub effect_aura: u32,
     #[serde(rename(deserialize = "Effect"))]
     pub effect: u32,
+    #[serde(rename(deserialize = "EffectItemType"))]
+    pub effect_item_type: u32,
     #[serde(rename(deserialize = "EffectTriggerSpell"))]
     pub trigger_spell_id: i32,
     // can be -1
@@ -16,7 +18,6 @@ pub struct SpellEffect {
     #[serde(rename(deserialize = "EffectMiscValue[0]"))]
     pub effect_misc_value: i64,
     #[serde(rename(deserialize = "EffectBasePointsF"))]
-    #[serde(alias = "EffectBasePoints")]
     pub effect_points: f32,
 }
 
@@ -214,4 +215,38 @@ pub struct ChrRace {
     pub alliance: i32,
     #[serde(rename(deserialize = "PlayableRaceBit"))]
     pub race_bit: i32,
+}
+
+#[derive(Deserialize, Clone)]
+pub struct SkillLineAbility {
+    #[serde(rename(deserialize = "ID"))]
+    pub id: u32,
+    #[serde(rename(deserialize = "Spell"))]
+    pub spell_id: u32,
+    #[serde(rename(deserialize = "TradeSkillCategoryID"))]
+    pub tradeskill_category: u32,
+}
+
+#[derive(Deserialize, Clone)]
+pub struct AchievementCategory {
+    #[serde(rename(deserialize = "ID"))]
+    pub id: u32,
+    #[serde(rename(deserialize = "Name_lang"))]
+    pub name: String,
+    #[serde(rename(deserialize = "Parent"))]
+    pub parent: u32,
+}
+
+#[derive(Deserialize, Clone)]
+pub struct Achievement {
+    #[serde(rename(deserialize = "ID"))]
+    pub id: u32,
+    #[serde(rename(deserialize = "Title_lang"))]
+    pub name: String,
+    #[serde(rename(deserialize = "Reward_lang"))]
+    pub reward: String,
+    #[serde(rename(deserialize = "Category"))]
+    pub category: u32,
+    #[serde(rename(deserialize = "RewardItemID"))]
+    pub item_id: u32,
 }

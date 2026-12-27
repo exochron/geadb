@@ -6,6 +6,7 @@ use crate::mount::customization::CustomizationSource;
 use crate::mount::family::FamilyNode;
 use crate::mount::sources::DropData;
 use crate::mount::Mount;
+use crate::tools::BuildInfo;
 use crate::tools::lua_export::LuaFile;
 
 pub struct Exporter {
@@ -93,21 +94,33 @@ impl Exporter {
     pub fn export_sources(
         &self,
         mounts: &BTreeMap<u32, Mount>,
+        profession_skills: HashMap<u32, u32>,
         black_market_mounts: Vec<u32>,
         retired_mounts: Vec<u32>,
-        drop_mounts: BTreeMap<u32, DropData>,
+        // drop_mounts: BTreeMap<u32, DropData>,
     ) {
-        let mut lua = self.open_file("sources.db.lua", "DB.Source[\"Black Market\"]");
+        let mut lua = self.open_file("sources.db.lua", "");
         let mut ordered_list = BTreeMap::new();
 
+        for (mount_id, skill_spell) in profession_skills {
+            let mount = &mounts.get(&mount_id).unwrap();
+            ordered_list.insert(&mount.spell_id, (&mount.name, skill_spell));
+        }
+        lua.write_line("MergeTable(ADDON.DB.Source.Profession, {");
+        for (spell_id, (name, skill_spell)) in ordered_list.iter() {
+            lua.add_line_with_value(spell_id, name, skill_spell.to_string());
+        }
+        lua.write_line("})");
+
+        let mut ordered_list = BTreeMap::new();
         for mount_id in black_market_mounts.iter() {
             let mount = &mounts.get(mount_id).unwrap();
             ordered_list.insert(&mount.spell_id, &mount.name);
         }
+        lua.start("DB.Source[\"Black Market\"]");
         for (spell_id, name) in ordered_list.iter() {
             lua.add_line(spell_id, name);
         }
-
         lua.close();
 
         let mut ordered_list = BTreeMap::new();
@@ -122,29 +135,29 @@ impl Exporter {
         }
         lua.close();
 
-        let mut ordered_list = BTreeMap::new();
-
-        lua.write_line("");
-        lua.write_line("MergeTable(ADDON.DB.Source.Drop, {");
-        for (mount_id, drop_data) in drop_mounts.iter() {
-            let mount = &mounts.get(mount_id).unwrap();
-            ordered_list.insert(&mount.spell_id, (&mount.name, drop_data));
-        }
-        for (spell_id, (name, drop_data)) in ordered_list.iter() {
-            let drop_chance = drop_data
-                .drop_chance
-                .map(|d| format!("{:.2}", d))
-                .unwrap_or("nil".to_string());
-            let position = match &drop_data.map_position {
-                Some(position) => format!(
-                    "{{{}, {}, {}, {}}}",
-                    position.map_id, position.map_x, position.map_y, drop_chance,
-                ),
-                None => format!("{{nil, nil, nil, {}}}", drop_chance,),
-            };
-            lua.add_line_with_value(spell_id, &name, position);
-        }
-        lua.write_line("})");
+        // let mut ordered_list = BTreeMap::new();
+        //
+        // lua.write_line("");
+        // lua.write_line("MergeTable(ADDON.DB.Source.Drop, {");
+        // for (mount_id, drop_data) in drop_mounts.iter() {
+        //     let mount = &mounts.get(mount_id).unwrap();
+        //     ordered_list.insert(&mount.spell_id, (&mount.name, drop_data));
+        // }
+        // for (spell_id, (name, drop_data)) in ordered_list.iter() {
+        //     let drop_chance = drop_data
+        //         .drop_chance
+        //         .map(|d| format!("{:.2}", d))
+        //         .unwrap_or("nil".to_string());
+        //     let position = match &drop_data.map_position {
+        //         Some(position) => format!(
+        //             "{{{}, {}, {}, {}}}",
+        //             position.map_id, position.map_x, position.map_y, drop_chance,
+        //         ),
+        //         None => format!("{{nil, nil, nil, {}}}", drop_chance,),
+        //     };
+        //     lua.add_line_with_value(spell_id, &name, position);
+        // }
+        // lua.write_line("})");
     }
 
     pub fn export_colors(

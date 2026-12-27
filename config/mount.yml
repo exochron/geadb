@@ -2,17 +2,18 @@ game_path: "/data/games/WoW/"
 export_path: "/data/games/WoW/_retail_/Interface/AddOns/MountJournalEnhanced/Database"
 
 db_files:
-  - Mount
-  - ItemEffect
-  - SpellMisc
-  - PlayerCondition
-  - CreatureDisplayInfo
-  - SpellEffect
-  - CreatureModelData
-  - ItemSparse
-  - MountXDisplay
-  - ItemXItemEffect
   - Achievement
+  - CreatureDisplayInfo
+  - CreatureModelData
+  - ItemEffect
+  - ItemSparse
+  - ItemXItemEffect
+  - Mount
+  - MountXDisplay
+  - PlayerCondition
+  - SkillLineAbility
+  - SpellEffect
+  - SpellMisc
 
 ignored:
   - 7    # Gray Wolf
@@ -145,7 +146,7 @@ familymap: [
       { name: Lynx, wcm: [ Cats ], icons: [ arathilynxmount, harronircat ], ids: [2965] }, # Void-Corrupted Lynx
       { name: Mechanical Cats, wcm: [ Mechanical Cats ], ids: [2717,2718] }, # Mechanical & Steel Prototype Panther MK-0 (chinese)
       { name: Others, wcm: [ Flamesabers, Panthara, Felsabers, Undead Cats ], ids: [ 1330, 1531, 1576, 1577, 2235 ] }, # Sunwarmed Furline, Wen Lo, Jigglesworth Sr., Ash'adar, Starlined Furline
-      { name: Sabers, wcm: [ Cats ], icons: [ blackpanther, whitetiger, pinktiger, nightsaber2, saber3mount, sabertooth, nightsaberhorde ] , ids: [2199, 2200, 2864]}, # [PH] Nightsaber Horde Mount Golden Sabercat (Forever)
+      { name: Sabers, wcm: [ Cats ], icons: [ blackpanther, whitetiger, pinktiger, nightsaber2, saber3mount, sabertooth, nightsaberhorde ] , ids: [2199, 2200, 2864, 3115, 3116, 3117, 3118]}, # [PH] Nightsaber Horde Mount Golden Sabercat (Forever); 4x Warden Saber Mount (Forever)
       { name: Stone Cats, wcm: [ Flying Stone Cats ], ids: [ 421 ] }, # Winged Guardian
       { name: Tigers, wcm: [ Cats, Undead Cats ], icons: [ monkmount, spectraltiger, siberiantiger, warnightsaber, jungletiger, shatiger ], ids: [2340,2319, 2638] }, # Sha-Touched Riding Tiger (classic), Skybound Spectral Tiger (classic), Celestial Riding Tiger (classic)
     ]
@@ -362,7 +363,7 @@ familymap: [
       { name: Cervid, wcm: [ Cervids ] },
       { name: Elekks, wcm: [ Elekks ] },
       { name: Mammoths, wcm: [ Mammoths ] },
-      { name: Moose, wcm: [ Elderhorns, Bruffalons ] },
+      { name: Moose, wcm: [ Elderhorns, Bruffalons ], ids: [3126, 3127, 3128, 3129] }, # 4x Druid Moose Mount (Forever)
       { name: Ox, wcm: [ Oxen ], ids: [ 2637 ] }, # Celestial Riding Ox (classic)
       { name: Rhinos, wcm: [ Rhinos ] },
       { name: Riverbeasts, wcm: [ Riverbeasts ] },

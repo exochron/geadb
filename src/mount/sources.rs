@@ -1,10 +1,11 @@
 use crate::mount::wcm::{load_wcm_black_market_mounts, load_wcm_retired_mounts};
 use crate::mount::Mount;
 use crate::tools::db_reader::{parse_csv, LookupDB};
-use crate::tools::{build_http, dbs, http_get_with_client, ProductVersion};
+use crate::tools::{build_http, dbs, http_get_with_client, BuildInfo, ProductVersion};
 use regex::Regex;
 use serde_json::Value;
 use std::collections::{BTreeMap, HashMap};
+use crate::tools::dbs::{SkillLineAbility, SpellEffect};
 
 pub(crate) struct MapPosition {
     pub map_id: u32,
@@ -34,6 +35,36 @@ pub fn collect_black_market_mounts(mounts: &BTreeMap<u32, Mount>) -> Vec<u32> {
 }
 pub fn collect_unavailable_mounts(mounts: &BTreeMap<u32, Mount>) -> Vec<u32> {
     filter_mounts_by_names(mounts, load_wcm_retired_mounts())
+}
+
+pub fn collect_profession_mounts(mounts: &BTreeMap<u32, Mount>, build_info: &BuildInfo) -> HashMap<u32, u32> {
+    let mut result = HashMap::new();
+
+    let mut item_to_create_spell: HashMap<u32, u32> = HashMap::new();
+    let spell_effect_db: Vec<SpellEffect> = parse_csv(&build_info.version, "SpellEffect.csv").unwrap();
+    for spell_effect in spell_effect_db {
+        // create item by caster
+        if (24 == spell_effect.effect && 1 == spell_effect.implicit_target && spell_effect.effect_item_type > 0) {
+            item_to_create_spell.insert(spell_effect.effect_item_type, spell_effect.spell_id);
+        }
+    }
+
+    let mut skill_line_ability_db: Vec<SkillLineAbility> = parse_csv(&build_info.version, "SkillLineAbility.csv").unwrap();
+    skill_line_ability_db.retain(|s| s.tradeskill_category > 0 );
+    let trade_skills: Vec<u32> = skill_line_ability_db.iter().map(|s| s.spell_id).collect();
+
+    item_to_create_spell.retain(|_, create_spell| trade_skills.contains(create_spell));
+
+    for (_, mount) in mounts {
+        if mount.item_id.is_some() {
+            let item_id = mount.item_id.unwrap();
+            if item_to_create_spell.contains_key(&item_id) {
+                result.insert(mount.id, item_to_create_spell.get(&item_id).unwrap().clone());
+            }
+        }
+    }
+
+    result
 }
 
 pub fn collect_drop_mounts(

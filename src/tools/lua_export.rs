@@ -21,7 +21,9 @@ impl LuaFile {
 
     pub fn start(&mut self, variable: &str) {
         self.write_line("");
-        self.write_line(&*("ADDON.".to_owned() + variable + " = {"));
+        if !variable.is_empty() {
+            self.write_line(&*("ADDON.".to_owned() + variable + " = {"));
+        }
     }
 
     pub fn add_line(&mut self, id: &u32, name: &String) {
